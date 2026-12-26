@@ -10,13 +10,12 @@ import {
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
   SITE_RENTALS_URL,
-  SITE_SERVICE_AREA,
 } from '../config/site'
 
 const pages = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/icf-foundations', label: 'ICF Foundations' },
+  { href: '/icf-foundations', label: 'ICF foundations' },
   { href: '/gallery', label: 'Portfolio' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -30,7 +29,7 @@ export default function Footer() {
           <Image src="/crown-mark.svg" alt="" width={36} height={36} className="site-footer-mark" />
           <div>
             <p className="footer-name">{SITE_LEGAL_NAME}</p>
-            <p className="footer-line">Serving {SITE_SERVICE_AREA}.</p>
+            <p className="footer-line">Serving Southwest Montana</p>
             <p className="footer-rentals">
               <a href={SITE_RENTALS_URL}>Need the machine? Crown Rentals</a>
             </p>
@@ -48,8 +47,8 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Areas We Serve">
-          <p className="footer-label">Areas We Serve</p>
+        <nav aria-label="Areas we serve">
+          <p className="footer-label">Areas we serve</p>
           <ul className="footer-list">
             {SERVICE_TOWNS.map((town) => (
               <li key={town.slug}>

@@ -11,22 +11,23 @@ const audienceLinks = [
   { href: '/public-projects', label: 'Public projects' },
 ]
 
-const townCopy: Record<string, { description: string; intro: string; winter: string }> = {
+const townCopy: Record<string, { description: string; intro: string; winter: string; localWork?: string }> = {
   Anaconda: {
     description:
       'ICF foundations in Anaconda, MT, where Crown Construction is based. Insulated concrete walls for builders, commercial, and public work through deep Southwest Montana winters.',
     intro:
       'Crown Construction builds ICF foundations in Anaconda, where the crew is based. The work is for builders, commercial projects, and public jobs.',
     winter:
-      'Anaconda winters freeze the ground deep. The foundation is set below the local frost line and built for freeze-thaw. Butte, Deer Lodge, and Philipsburg are the nearby towns on the same list.',
+      'Anaconda winters freeze the ground deep. The foundation is set below the local frost line and built for freeze-thaw. Crown Construction also works in Butte, Deer Lodge, and Philipsburg.',
+    localWork: 'Public work in town includes plaza flatwork at the Hearst Library.',
   },
   Butte: {
     description:
-      'ICF foundations in Butte, MT. Crown Construction pours insulated concrete walls for Butte’s long winters, working from the Anaconda yard.',
+      'ICF foundations in Butte, MT. Crown Construction pours insulated concrete walls for Butte\'s long winters, working from the Anaconda yard.',
     intro:
       'Crown Construction builds ICF foundations in Butte from the Anaconda yard. The walls are for builders, commercial projects, and public jobs.',
     winter:
-      'Butte’s winters are long and hard, and frost reaches below a shallow footing. The ICF wall is insulated in the pour and set for that frost. Anaconda is the next town over, with Deer Lodge and Philipsburg also nearby.',
+      'Butte winters are long, and frost reaches below a shallow footing. The ICF wall is insulated in the pour and set for that frost. Anaconda is the next town over. Crown Construction also works in Deer Lodge and Philipsburg.',
   },
   'Deer Lodge': {
     description:
@@ -34,15 +35,15 @@ const townCopy: Record<string, { description: string; intro: string; winter: str
     intro:
       'Crown Construction builds ICF foundations in Deer Lodge from the Anaconda yard. The walls are for builders, commercial projects, and public jobs.',
     winter:
-      'Deer Lodge gets the same deep Montana frost as the rest of Southwest Montana. Footings and ICF walls are planned for the local frost line, not for a milder climate. Anaconda and Butte are the neighboring towns also covered.',
+      'Deer Lodge gets deep Montana frost. Footings and ICF walls are planned for the local frost line. Crown Construction also works in Anaconda and Butte.',
   },
   Philipsburg: {
     description:
-      'ICF foundations in Philipsburg, MT. Crown Construction builds insulated concrete walls for mountain winters, from the Anaconda yard.',
+      'ICF foundations in Philipsburg, MT. Crown Construction builds insulated concrete walls for mountain winters from the Anaconda yard.',
     intro:
       'Crown Construction builds ICF foundations in Philipsburg from the Anaconda yard. The walls are for builders, commercial projects, and public jobs.',
     winter:
-      'Philipsburg is a mountain town, and the winters push frost deep into the ground. The ICF foundation is built for that cold, with the wall insulated in the same pour. Anaconda is the home yard, with Deer Lodge and Butte on the same route.',
+      'Philipsburg is a mountain town, and the winters push frost deep into the ground. The ICF foundation is built for that cold. The wall is insulated in the same pour. The crew works from the Anaconda yard. Crown Construction also works in Deer Lodge and Butte.',
   },
 }
 
@@ -54,7 +55,7 @@ type TownPageProps = {
 
 export default function TownPage({ city, path }: TownPageProps) {
   const copy = townCopy[city]
-  const title = `ICF Foundations in ${city}, MT | Crown Construction`
+  const title = `ICF foundations in ${city}, MT | Crown Construction`
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -80,11 +81,12 @@ export default function TownPage({ city, path }: TownPageProps) {
       <Header />
       <main className="mx-auto max-w-6xl px-6 py-16">
         <p className="services-eyebrow">{SITE_LEGAL_NAME}</p>
-        <h1 className="text-4xl font-semibold uppercase tracking-[0.04em]">ICF Foundations in {city}, MT</h1>
+        <h1 className="text-4xl font-semibold uppercase tracking-[0.04em]">ICF foundations in {city}, MT</h1>
         <p className="mt-4 max-w-3xl text-lg">{copy.intro}</p>
+        {copy.localWork ? <p className="mt-4 max-w-3xl">{copy.localWork}</p> : null}
         <p className="mt-4 max-w-3xl">{copy.winter}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/contact/#quote-form" className="inline-flex min-h-12 items-center rounded-full bg-wood px-6 py-3 font-semibold text-[#120f0d]">Get a consultation</Link>
+          <Link href="/contact/#quote-form" className="inline-flex min-h-12 items-center rounded-full bg-wood px-6 py-3 font-semibold text-[#120f0d]">Get a Quote</Link>
           <a href={SITE_PHONE_TEL} className="inline-flex min-h-12 items-center rounded-full border border-white/20 px-6 py-3 font-semibold">Call {SITE_PHONE_DISPLAY}</a>
         </div>
         <p className="mt-8">
@@ -99,7 +101,7 @@ export default function TownPage({ city, path }: TownPageProps) {
             </span>
           ))}
         </p>
-        <h2 className="mt-10 text-2xl">Areas We Serve</h2>
+        <h2 className="mt-10 text-2xl">Areas we serve</h2>
         <p className="mt-3">
           {SERVICE_TOWNS.map((town, index) => (
             <span key={town.slug}>

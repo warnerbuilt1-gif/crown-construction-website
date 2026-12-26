@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import { useEffect } from 'react'
-import Image from 'next/image'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
-import { SITE_LEGAL_NAME, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../config/site'
+import { PORTFOLIO_STORIES, SITE_LEGAL_NAME, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../config/site'
 
 const supportAlt: Record<string, string> = {
   '/portfolio/library-clock-close.webp': 'Closer view of the library clock pad',
@@ -15,135 +14,128 @@ const supportAlt: Record<string, string> = {
   '/portfolio/slab-finish.webp': 'Finished slab reflecting the sky',
 }
 
-export default function Gallery(){
-  const projectStories = [
-    {
-      id: 'hearst-library',
-      title: 'Hearst Library plaza',
-      town: 'Anaconda',
-      description: 'Public flatwork in front of an existing civic building.',
-      challenge: 'The pad had to meet the building and the plaza, not a blank lot.',
-      approach: 'Neal walked the grade, formed the pad to the existing edges, and finished the flatwork in place.',
-      result: 'A finished plaza surface the library could open onto.',
-      image: '/portfolio/library-clock-pad.webp',
-      alt: 'Concrete flatwork pad in front of the historic library building',
-      supporting: [
-        '/portfolio/library-clock-close.webp',
-        '/portfolio/hearst-library-plaza.webp',
-      ],
-    },
-    {
-      id: 'retaining-wall',
-      title: 'Retaining wall',
-      town: 'Southwest Montana',
-      description: 'A house lot where the grade dropped beside the building.',
-      challenge: 'The wall had to follow the curve and hold the yard.',
-      approach: 'Layout along the slope, then a block wall with a poured cap.',
-      result: 'A wall the house and yard can sit against.',
-      image: '/portfolio/retaining-wall-curve.webp',
-      alt: 'Curved block retaining wall under construction along a house',
-      supporting: [
-        '/portfolio/retaining-wall-layout.webp',
-        '/portfolio/footing-curve.webp',
-      ],
-    },
-    {
-      id: 'patio-wall',
-      title: 'Patio wall',
-      town: 'Southwest Montana',
-      description: 'A residential patio that needed a finished edge.',
-      challenge: 'The patio needed a finished edge, not an open cut beside the house.',
-      approach: 'Stone wall with a poured cap, built to the house.',
-      result: 'A usable patio with a finished wall.',
-      image: '/portfolio/patio-stone-wall.webp',
-      alt: 'Finished curved stone retaining wall and concrete patio beside a house',
-      supporting: [
-        '/portfolio/residential-exterior.webp',
-        '/portfolio/slab-finish.webp',
-      ],
-    },
-  ]
+const photoWidth: Record<string, number> = {
+  '/portfolio/slab-finish.webp': 960,
+  '/portfolio/library-clock-pad.webp': 1200,
+  '/portfolio/library-clock-close.webp': 1120,
+  '/portfolio/hearst-library-plaza.webp': 1000,
+  '/portfolio/retaining-wall-curve.webp': 1200,
+  '/portfolio/patio-stone-wall.webp': 1280,
+  '/portfolio/footing-curve.webp': 1080,
+  '/portfolio/footing-layout.webp': 900,
+  '/portfolio/foundation-wall-overview.webp': 1280,
+  '/portfolio/waterproofing-detail.webp': 900,
+  '/portfolio/residential-exterior.webp': 1200,
+  '/portfolio/concrete-demo-hammer.webp': 840,
+  '/portfolio/concrete-demo-pile.webp': 840,
+  '/portfolio/concrete-demo-sections.webp': 840,
+  '/portfolio/concrete-demo-lot.webp': 1400,
+  '/portfolio/septic-excavation.webp': 840,
+  '/portfolio/septic-trench.webp': 840,
+  '/portfolio/septic-tank-lower.webp': 840,
+  '/portfolio/septic-tank-set.webp': 1050,
+}
 
+function mobileSrc(src: string) {
+  return src.replace(/\.webp$/, '-640.webp')
+}
+
+function photoSrcSet(src: string) {
+  const width = photoWidth[src]
+  return width ? `${mobileSrc(src)} 640w, ${src} ${width}w` : undefined
+}
+
+export default function Gallery() {
   const fieldPhotos = [
+    {
+      src: '/portfolio/retaining-wall-curve.webp',
+      alt: 'Curved block retaining wall under construction along a house',
+      caption: 'Retaining wall work on a residential lot.',
+    },
+    {
+      src: '/portfolio/patio-stone-wall.webp',
+      alt: 'Finished curved stone retaining wall and concrete patio beside a house',
+      caption: 'Stone wall and patio finish beside a house.',
+    },
     {
       src: '/portfolio/footing-curve.webp',
       alt: 'Curved footing and grade work in progress',
-      caption: 'Curved footing layout and grade shaping.'
+      caption: 'Curved footing layout and grade work.',
     },
     {
       src: '/portfolio/footing-layout.webp',
       alt: 'Long footing run with rebar and forms',
-      caption: 'Long footing runs with clean form lines.'
+      caption: 'Long footing runs with rebar and forms.',
     },
     {
       src: '/portfolio/foundation-wall-overview.webp',
       alt: 'Foundation wall overview on mountain property',
-      caption: 'Foundation wall progress on a mountain build.'
+      caption: 'Foundation wall progress on a mountain build.',
     },
     {
       src: '/portfolio/waterproofing-detail.webp',
       alt: 'Waterproofing detail against a foundation wall',
-      caption: 'Waterproofing detail and drainage prep.'
+      caption: 'Waterproofing and drainage at the foundation wall.',
     },
     {
       src: '/portfolio/slab-finish.webp',
       alt: 'Finished slab reflecting the sky',
-      caption: 'Fresh slab finish with equipment still on site.'
+      caption: 'Fresh slab finish with equipment still on site.',
     },
     {
       src: '/portfolio/residential-exterior.webp',
       alt: 'Residential exterior with siding and work area',
-      caption: 'Exterior progress on a custom residence.'
+      caption: 'Exterior progress on a custom residence.',
     },
     {
       src: '/portfolio/library-clock-pad.webp',
       alt: 'Wide shot of library clock pad concrete work',
-      caption: 'Civic flatwork in a public-facing downtown setting.'
+      caption: 'Concrete pad work at the library clock.',
     },
     {
       src: '/portfolio/library-clock-close.webp',
       alt: 'Closer view of library clock pad area',
-      caption: 'Closer finish detail around the clock plaza.'
+      caption: 'Closer view of the library clock pad.',
     },
     {
       src: '/portfolio/concrete-demo-hammer.webp',
       alt: 'Hydraulic hammer breaking a concrete wall',
-      caption: 'A hammer breaking out a concrete wall.'
+      caption: 'A hammer breaking out a concrete wall.',
     },
     {
       src: '/portfolio/concrete-demo-pile.webp',
       alt: 'Broken concrete sections piled on a lot',
-      caption: 'Broken concrete stacked after it was broken out.'
+      caption: 'Broken concrete stacked after it was broken out.',
     },
     {
       src: '/portfolio/concrete-demo-sections.webp',
       alt: 'Closer view of broken concrete wall sections',
-      caption: 'Broken concrete sections on the lot.'
+      caption: 'Broken concrete sections on the lot.',
     },
     {
       src: '/portfolio/concrete-demo-lot.webp',
       alt: 'Broken concrete pieces on an open lot',
-      caption: 'Broken concrete left on the lot after the wall came out.'
+      caption: 'Broken concrete left on the lot after the wall came out.',
     },
     {
       src: '/portfolio/septic-excavation.webp',
       alt: 'Excavator beside a deep hole dug in a field',
-      caption: 'The hole dug before the tank went in.'
+      caption: 'Excavated septic tank site ready for placement.',
     },
     {
       src: '/portfolio/septic-trench.webp',
       alt: 'Excavated trench with a white pipe and an excavator',
-      caption: 'Pipe laid in the trench toward the excavation.'
+      caption: 'Pipe laid in the trench toward the excavation.',
     },
     {
       src: '/portfolio/septic-tank-lower.webp',
       alt: 'Concrete septic tank being lowered into an excavated hole',
-      caption: 'The tank being lowered into the hole.'
+      caption: 'The tank being lowered into the hole.',
     },
     {
       src: '/portfolio/septic-tank-set.webp',
       alt: 'Concrete septic tank set in an excavated hole',
-      caption: 'The tank set in the hole.'
+      caption: 'The tank set in the hole.',
     },
   ]
 
@@ -171,7 +163,7 @@ export default function Gallery(){
   return (
     <>
       <Seo
-        title={`Recent Work | ${SITE_LEGAL_NAME}`}
+        title={`Recent work | ${SITE_LEGAL_NAME}`}
         description={`Foundations, commercial work, and public flatwork from ${SITE_LEGAL_NAME}.`}
         path="/gallery/"
       />
@@ -182,14 +174,15 @@ export default function Gallery(){
             <div className="gallery-brand-copy">
               <p className="services-eyebrow">Portfolio</p>
               <h1 className="gallery-heading">Portfolio</h1>
-              <p className="services-intro">Foundations, commercial work, and public flatwork from {SITE_LEGAL_NAME}. If the job looks like this, Neal will walk yours.</p>
+              <p className="services-intro">Named jobs and field photos from Southwest Montana.</p>
             </div>
             <div className="gallery-brand-media">
-              <Image
-                src="/portfolio/slab-finish.webp"
+              <img
+                src={mobileSrc('/portfolio/slab-finish.webp')}
+                srcSet={photoSrcSet('/portfolio/slab-finish.webp')}
                 alt="Completed slab project"
-                width={1600}
-                height={1200}
+                width={960}
+                height={1280}
                 sizes="(max-width: 768px) 100vw, 420px"
                 loading="lazy"
                 className="gallery-brand-image"
@@ -198,45 +191,46 @@ export default function Gallery(){
           </div>
 
           <div className="portfolio-story-stack">
-            {projectStories.map((story) => (
+            {PORTFOLIO_STORIES.map((story) => (
               <article key={story.id} id={story.id} className="portfolio-story gallery-reveal">
-                <div className="portfolio-story-media">
-                  <Image
-                    src={story.image}
-                    alt={story.alt}
-                    width={1600}
-                    height={1200}
-                    sizes="(max-width: 900px) 100vw, 56vw"
-                    loading="lazy"
-                    className="portfolio-story-image"
-                  />
-                </div>
+                {story.image && story.alt ? (
+                  <div className="portfolio-story-media">
+                    <img
+                      src={mobileSrc(story.image)}
+                      srcSet={photoSrcSet(story.image)}
+                      alt={story.alt}
+                      width={photoWidth[story.image] || 1200}
+                      height={900}
+                      sizes="(max-width: 900px) 100vw, 56vw"
+                      loading="lazy"
+                      className="portfolio-story-image"
+                    />
+                  </div>
+                ) : null}
                 <div className="portfolio-story-copy">
                   <p className="services-eyebrow">{story.town}</p>
                   <h2>{story.title}</h2>
-                  <h3>The challenge</h3>
-                  <p>{story.challenge}</p>
-                  <h3>Our approach</h3>
-                  <p>{story.approach}</p>
-                  <h3>The result</h3>
-                  <p>{story.result}</p>
-                  <div className="portfolio-support-grid">
-                    {story.supporting.map((src) => (
-                      <div key={src} className="portfolio-support-card">
-                        <Image
-                          src={src}
-                          alt={supportAlt[src] || 'Project photo from the Crown Construction portfolio'}
-                          width={900}
-                          height={1200}
-                          sizes="(max-width: 900px) 100vw, 20vw"
-                          loading="lazy"
-                          className="portfolio-support-image"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                  <p>{story.summary}</p>
+                  {story.supporting?.length ? (
+                    <div className="portfolio-support-grid">
+                      {story.supporting.map((src) => (
+                        <div key={src} className="portfolio-support-card">
+                          <img
+                            src={mobileSrc(src)}
+                            srcSet={photoSrcSet(src)}
+                            alt={supportAlt[src] || 'Project photo from the Crown Construction portfolio'}
+                            width={photoWidth[src] || 900}
+                            height={1200}
+                            sizes="(max-width: 900px) 100vw, 20vw"
+                            loading="lazy"
+                            className="portfolio-support-image"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
                   <Link href={`/contact/?job=${encodeURIComponent(story.title)}#quote-form`} className="inline-block mt-4 rounded-full bg-wood px-5 py-3 font-semibold text-[#120f0d]">
-                    Get a consultation for a job like this
+                    Get a Quote
                   </Link>
                 </div>
               </article>
@@ -251,10 +245,11 @@ export default function Gallery(){
             <div className="portfolio-grid">
               {fieldPhotos.map((photo) => (
                 <figure key={photo.src} className="portfolio-grid-card">
-                  <Image
-                    src={photo.src}
+                  <img
+                    src={mobileSrc(photo.src)}
+                    srcSet={photoSrcSet(photo.src)}
                     alt={photo.alt}
-                    width={1200}
+                    width={photoWidth[photo.src] || 1200}
                     height={1600}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     loading="lazy"
@@ -271,7 +266,7 @@ export default function Gallery(){
             <p className="mt-2 text-stone-200">Send the town, the work, and a photo. Neal walks it and prices it.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <a href={SITE_PHONE_TEL} className="inline-block rounded-full bg-wood px-6 py-3 font-semibold text-[#120f0d]">Call {SITE_PHONE_DISPLAY}</a>
-              <Link href="/contact/#quote-form" className="inline-block rounded-full border border-white/30 px-6 py-3 font-semibold text-white">Get a consultation</Link>
+              <Link href="/contact/#quote-form" className="inline-block rounded-full border border-white/30 px-6 py-3 font-semibold text-white">Get a Quote</Link>
             </div>
           </section>
         </main>

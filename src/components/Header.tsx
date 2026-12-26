@@ -7,7 +7,7 @@ import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../config/site'
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
-  { href: '/icf-foundations', label: 'ICF Foundations' },
+  { href: '/icf-foundations', label: 'ICF foundations' },
   { href: '/gallery', label: 'Portfolio' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -94,7 +94,7 @@ export default function Header() {
                 {item.href === '/icf-foundations' ? (
                   <details className={`nav-dropdown${audienceActive ? ' is-active' : ''}`}>
                     <summary>
-                      Who We Serve
+                      Who we serve
                       <span aria-hidden="true"> ▾</span>
                     </summary>
                     <div className="nav-dropdown-panel">
@@ -149,7 +149,7 @@ export default function Header() {
                   </Link>
                   {item.href === '/icf-foundations' ? (
                     <>
-                      <p className="mobile-nav-label">Who We Serve</p>
+                      <p className="mobile-nav-label">Who we serve</p>
                       {audienceLinks.map((link) => (
                         <Link
                           key={link.href}

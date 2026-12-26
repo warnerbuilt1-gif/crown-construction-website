@@ -13,14 +13,13 @@ import {
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
   SITE_RENTALS_URL,
-  SITE_SERVICE_AREA,
 } from '../config/site'
 
 export default function About() {
   return (
     <>
       <Seo
-        title={`About ${SITE_OWNER} | ${SITE_LEGAL_NAME}`}
+        title={`About ${SITE_NAME} | ${SITE_LEGAL_NAME}`}
         description={`${SITE_LEGAL_NAME} is ${SITE_OWNER}'s construction company in ${SITE_CITY}, Montana. Foundations, slabs, flatwork, and site work since ${SITE_ESTABLISHED}.`}
         path="/about/"
       />
@@ -34,10 +33,10 @@ export default function About() {
                 {SITE_LEGAL_NAME} is {SITE_OWNER}&apos;s company in {SITE_CITY}. He has been building here since {SITE_ESTABLISHED}. The work is foundations, footings, slabs, waterproofing, and the site prep that has to happen before a house or a pad can go in.
               </p>
               <p className="about-body">
-                Recent field work includes mountain foundation walls, finished slabs, and flatwork in town. Public work includes a parking area at Lookout Pass for the Lolo National Forest. If you need the machine and not the crew, the same phone rents it at <a href={SITE_RENTALS_URL}>Crown Rentals</a>.
+                Recent field work includes mountain foundation walls, finished slabs, and flatwork in town. Public work includes a parking area at Lookout Pass for the Lolo National Forest. The same phone number rents the machine through <a href={SITE_RENTALS_URL}>Crown Rentals</a>.
               </p>
               <p className="about-body">
-                Shop: {SITE_ADDRESS}. Serving {SITE_SERVICE_AREA}.
+                The shop is at {SITE_ADDRESS}. Serving Southwest Montana
               </p>
               <p className="about-body">
                 <a href={SITE_PHONE_TEL}>{SITE_PHONE_DISPLAY}</a>
@@ -49,18 +48,18 @@ export default function About() {
               <div className="about-card-copy">
                 <label className="form-field">
                   <span>You talk to Neal</span>
-                  <p>The estimate comes from the person who walks the site. No office handoff and no number that changes after the bid.</p>
+                  <p>Neal walks the site and writes the estimate. The number on the bid is the number he gives after that walk.</p>
                 </label>
                 <label className="form-field">
-                  <span>The ground decides the price</span>
-                  <p>Slope, access, and what is already in the way are part of the number. Send photos if you want a first look before a site visit.</p>
+                  <span>Slope and access set the price</span>
+                  <p>Slope, access, and what is already in the way are part of the number. Send photos if you want Neal to look before a site visit.</p>
                 </label>
                 <label className="form-field">
-                  <span>The site gets left workable</span>
-                  <p>Forms, spoil, and trash come off the pad so the next trade is not cleaning up before they can start.</p>
+                  <span>The crew leaves the site workable</span>
+                  <p>The crew takes forms, spoil, and trash off the pad so the next trade can start.</p>
                 </label>
                 <Link href="/contact/#quote-form" className="inline-block rounded-full bg-wood px-6 py-3 font-semibold text-[#120f0d]">
-                  Request a quote
+                  Get a Quote
                 </Link>
               </div>
             </div>

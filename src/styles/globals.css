@@ -182,6 +182,10 @@ a {
 }
 
 .hero-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
   z-index: 0;
@@ -1228,6 +1232,19 @@ a {
   font-size: 0.92rem;
   line-height: 1.5;
   color: #4b5563;
+}
+
+.contact-plans-note {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.contact-plans-note a {
+  color: var(--graphite);
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
 }
 
 @media (max-width: 900px) {
@@ -2350,6 +2367,12 @@ h2.text-3xl {
   margin-top: 1.85rem;
 }
 
+@media (min-width: 800px) {
+  .home-band .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .work-photo {
   position: relative;
   display: block;
@@ -2365,6 +2388,17 @@ h2.text-3xl {
 .build-card-media img,
 .feature-media img {
   transition: transform 0.6s ease;
+}
+
+.work-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.work-photo-plain {
+  background: var(--graphite);
 }
 
 .work-photo:hover {

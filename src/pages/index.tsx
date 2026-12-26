@@ -12,8 +12,8 @@ const homeServiceTitles = [
   'Foundations & footings',
   'Slabs & flatwork',
   'Waterproofing & drainage',
-  'Concrete Demolition',
-  'Septic Tank Installation',
+  'Concrete demolition',
+  'Septic tank installation',
 ] as const
 
 const homeServices = homeServiceTitles.flatMap((title) => {
@@ -34,11 +34,11 @@ const servicePhotos: Record<string, { src: string; alt: string }> = {
     src: '/portfolio/waterproofing-detail.webp',
     alt: 'Waterproofing detail against a foundation wall',
   },
-  'Concrete Demolition': {
+  'Concrete demolition': {
     src: '/portfolio/concrete-demo-hammer.webp',
     alt: 'Hydraulic hammer breaking a concrete wall',
   },
-  'Septic Tank Installation': {
+  'Septic tank installation': {
     src: '/portfolio/septic-tank-set.webp',
     alt: 'Concrete septic tank set in an excavated hole',
   },
@@ -75,12 +75,18 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Crown Construction of Montana | ICF Foundations in Anaconda"
+        title="Crown Construction of Montana | ICF foundations in Anaconda"
         description={SITE_DESCRIPTION}
         path="/"
       />
       <Head>
-        <link rel="preload" as="image" href="/portfolio/foundation-layout-aerial.webp" />
+        <link
+          rel="preload"
+          as="image"
+          href="/portfolio/foundation-layout-aerial-640.webp"
+          imageSrcSet="/portfolio/foundation-layout-aerial-640.webp 640w, /portfolio/foundation-layout-aerial.webp 1200w"
+          imageSizes="100vw"
+        />
       </Head>
       <Header />
       <main>
@@ -89,7 +95,7 @@ export default function Home() {
         <section className="home-band home-bone" data-fade>
           <div className="home-inner home-narrow">
             <p className="home-statement">
-              Neal Warner builds foundations, slabs, waterproofing, and site work for homeowners, builders, and public jobs across Anaconda, Butte, Deer Lodge, and Philipsburg. Licensed and insured. You get a straight price, a set start, and a site the next trade can use.
+              Neal Warner builds foundations, slabs, waterproofing, and site work for homeowners, builders, and public jobs in Anaconda, Butte, Deer Lodge, and Philipsburg. Crown Construction is licensed and insured. Neal gives you a price and a start date. The crew leaves a site the next trade can use.
             </p>
           </div>
         </section>
@@ -97,7 +103,7 @@ export default function Home() {
         <section className="home-band home-dark" data-fade aria-labelledby="services-heading">
           <div className="home-inner">
             <p className="services-eyebrow">What we build</p>
-            <h2 id="services-heading">Work that holds up after we leave</h2>
+            <h2 id="services-heading">Foundations, slabs, and site work</h2>
             <p className="home-lead">
               Foundations, slabs, concrete demolition, septic installs, and the site work around them for homeowners and builders in {SITE_SERVICE_AREA}.
             </p>
@@ -120,9 +126,9 @@ export default function Home() {
                   />
                 </div>
                 <div className="feature-copy">
-                  <h3>ICF Foundations</h3>
+                  <h3>ICF foundations</h3>
                   <p>
-                    Crown Construction builds large-scale ICF (insulated concrete form) foundations for builders, commercial and public projects in Anaconda, Butte and Southwest Montana.
+                    Crown Construction builds ICF foundations for builders, commercial jobs, and public jobs in Anaconda, Butte, and Southwest Montana. ICF means insulated concrete form.
                   </p>
                 </div>
               </Link>
@@ -130,7 +136,7 @@ export default function Home() {
                 {homeServices.map((service) => {
                   const photo = servicePhotos[service.title]
                   return (
-                    <article className={`build-card${service.title === 'Concrete Demolition' || service.title === 'Septic Tank Installation' ? ' build-card-wide' : ''}`} key={service.title}>
+                    <article className={`build-card${service.title === 'Concrete demolition' || service.title === 'Septic tank installation' ? ' build-card-wide' : ''}`} key={service.title}>
                       {photo ? (
                         <div className="build-card-media">
                           <Image
@@ -158,17 +164,26 @@ export default function Home() {
 
         <section className="home-band home-bone" data-fade aria-labelledby="work-heading">
           <div className="home-inner">
-            <p className="services-eyebrow">On the ground</p>
+            <p className="services-eyebrow">Recent jobs</p>
             <h2 id="work-heading">Recent work</h2>
-            <p className="home-lead">Three jobs from the ground we have already built. Each one starts with the problem on the lot and ends with a site the next trade can use.</p>
+            <p className="home-lead">Named public jobs from the portfolio. More field photos are on the portfolio page.</p>
             <div className="work-grid">
               {PROJECTS.map((project) => (
-                <Link href={`/gallery/#${project.id}`} className="work-photo" key={project.id}>
-                  <Image src={project.image} alt={project.alt} fill sizes="(max-width: 800px) 100vw, 24rem" />
+                <Link href={`/gallery/#${project.id}`} className={`work-photo${project.image && project.alt ? '' : ' work-photo-plain'}`} key={project.id}>
+                  {project.image && project.alt ? (
+                    <img
+                      src={project.image.replace('.webp', '-640.webp')}
+                      srcSet={`${project.image.replace('.webp', '-640.webp')} 640w, ${project.image} 1200w`}
+                      alt={project.alt}
+                      width={1200}
+                      height={900}
+                      sizes="(max-width: 800px) 100vw, 36rem"
+                    />
+                  ) : null}
                   <div className="work-caption">
                     <strong>{project.town}</strong>
                     <span className="work-title">{project.title}</span>
-                    <span className="work-copy">{project.copy}</span>
+                    <span className="work-copy">{project.summary}</span>
                   </div>
                 </Link>
               ))}
@@ -179,17 +194,17 @@ export default function Home() {
         <section className="home-band home-dark" data-fade aria-labelledby="process-heading">
           <div className="home-inner">
             <p className="services-eyebrow">How a job starts</p>
-            <h2 id="process-heading">Call. Walk it. Price it.</h2>
+            <h2 id="process-heading">Call, walk the site, and price the job</h2>
             <div className="step-row">
               <article>
                 <span>01</span>
                 <h3>Tell {SITE_OWNER} the job</h3>
-                <p>Town, what you want built, and when you need it. Photos of the lot help. A plan helps more.</p>
+                <p>Send the town, what you want built, and when you need it. Photos of the lot help. A plan helps more.</p>
               </article>
               <article>
                 <span>02</span>
                 <h3>We look at the ground</h3>
-                <p>Access, slope, and what is already in the way. The estimate matches that site, not a generic pad.</p>
+                <p>Neal checks access, slope, and what is already in the way. The estimate matches that site.</p>
               </article>
               <article>
                 <span>03</span>
@@ -203,7 +218,7 @@ export default function Home() {
         <section className="cta-band" data-fade>
           <div className="cta-band-inner">
             <p className="services-eyebrow">Free estimates</p>
-            <h2>Get a straight estimate</h2>
+            <h2>Get an estimate</h2>
             <p>
               Call {SITE_OWNER} with the address and the work. Foundations, slabs, waterproofing, and site cleanup across {SITE_SERVICE_AREA}.
             </p>

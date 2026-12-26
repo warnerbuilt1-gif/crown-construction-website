@@ -8,11 +8,11 @@ import Seo from '../components/Seo'
 const whyIcf = [
   {
     title: 'Insulated walls in one pour',
-    text: 'Foam forms stay in place. The concrete is poured once, and the insulation is already on the wall.',
+    text: 'The foam forms stay in place. The crew pours the concrete once, and the insulation stays on the wall.',
   },
   {
     title: 'Freeze-thaw winters',
-    text: 'A solid concrete core stands up to Montana freeze-thaw cycles.',
+    text: 'A solid concrete core holds up in Montana freeze-thaw cycles.',
   },
   {
     title: 'Lower heating costs',
@@ -34,20 +34,20 @@ const processSteps = [
     text: 'Neal looks at the plans, the site, and what the foundation has to do.',
   },
   {
-    title: 'Plans and Quote',
+    title: 'Plans and quote',
     text: 'You get a quote from the plans and the ground before the crew is scheduled.',
   },
   {
-    title: 'Excavation and Footings',
-    text: 'The site is excavated and the footings are poured for the walls.',
+    title: 'Excavation and footings',
+    text: 'The crew excavates the site and pours the footings for the walls.',
   },
   {
-    title: 'ICF Walls and Pour',
-    text: 'The insulated forms are stacked, the steel is tied, and the concrete is poured.',
+    title: 'ICF walls and pour',
+    text: 'The crew stacks the insulated forms, ties the steel, and pours the concrete.',
   },
   {
-    title: 'Inspection and Backfill',
-    text: 'The wall is inspected, then we backfill the excavation.',
+    title: 'Inspection and backfill',
+    text: 'The inspector checks the wall, then the crew backfills the excavation.',
   },
 ]
 
@@ -65,36 +65,32 @@ const photos = [
   {
     src: '/portfolio/footing-layout.webp',
     alt: 'Long footing run with rebar and forms',
-    caption: 'Long footing runs with clean form lines.',
+    caption: 'Long footing runs with rebar and forms.',
   },
   {
     src: '/portfolio/waterproofing-detail.webp',
     alt: 'Waterproofing detail against a foundation wall',
-    caption: 'Waterproofing detail and drainage prep.',
+    caption: 'Waterproofing and drainage at the foundation wall.',
   },
 ]
 
-const priceNote = '' // [PLACEHOLDER: your price difference between an ICF wall and a conventional poured wall.]
-const scheduleNote = '' // [PLACEHOLDER: typical days or weeks for an ICF foundation on your jobs.]
-const icfSpecs = '' // [PLACEHOLDER: ICF brand, wall thickness, or sizes to name.]
+const icfSpecs = ''
 
 const faqs = [
   {
     question: 'What is ICF?',
     answer:
-      'ICF means insulated concrete form. The forms are foam blocks or panels that lock together and stay in the wall. Rebar goes in the cavity, then the concrete is poured once. The foam is both the form and the insulation.',
+      'ICF means insulated concrete form. The forms are foam blocks or panels that lock together and stay in the wall. The crew puts rebar in the cavity, then pours the concrete once. The foam is both the form and the insulation.',
   },
   {
     question: 'How does ICF cost compare to poured walls?',
     answer:
-      'An ICF wall is poured concrete with the insulation already in place. A conventional poured wall is the concrete, and insulation is a separate step.',
-    note: priceNote,
+      'ICF is poured concrete with insulation left in the wall. Conventional poured walls need insulation added later. The price difference depends on wall height, footprint, steel, and access. Neal quotes both from your plans and a site walk.',
   },
   {
     question: 'How long does an ICF foundation take?',
     answer:
-      'The pour is one placement after the forms are stacked. Excavation, steel, inspection, and backfill still take the time the site needs.',
-    note: scheduleNote,
+      'After excavation, the crew stacks the forms, ties the steel, and pours the wall in one placement. Inspection and backfill depend on weather and the inspector\'s schedule. Neal includes a timeline in the quote.',
   },
   {
     question: 'Do you work with my builder?',
@@ -124,8 +120,8 @@ export default function IcfFoundations() {
   return (
     <>
       <Seo
-        title="ICF Foundations in Montana | Crown Construction"
-        description="Crown Construction builds large-scale ICF foundations for builders, commercial and public projects in Anaconda, Butte, and Southwest Montana."
+        title="ICF foundations in Montana | Crown Construction"
+        description="Crown Construction builds ICF foundations for builders, commercial jobs, and public jobs in Anaconda, Butte, and Southwest Montana."
         path="/icf-foundations/"
       />
       <Head>
@@ -137,9 +133,9 @@ export default function IcfFoundations() {
       <Header />
       <main className="mx-auto max-w-6xl px-6 py-16">
         <p className="services-eyebrow">Crown Construction</p>
-        <h1 className="text-4xl font-semibold uppercase tracking-[0.04em]">ICF Foundations in Montana</h1>
+        <h1 className="text-4xl font-semibold uppercase tracking-[0.04em]">ICF foundations in Montana</h1>
         <p className="mt-4 max-w-3xl text-lg">
-          Crown Construction builds large-scale ICF (insulated concrete form) foundations for builders, commercial and public projects in Anaconda, Butte and Southwest Montana.
+          Crown Construction builds ICF foundations for builders, commercial jobs, and public jobs in Anaconda, Butte, and Southwest Montana. ICF means insulated concrete form.
         </p>
 
         <section className="mt-12" aria-labelledby="why-icf-heading">
@@ -178,7 +174,7 @@ export default function IcfFoundations() {
 
         <section className="portfolio-grid-wrap mt-12" aria-labelledby="photos-heading">
           <h2 id="photos-heading" className="text-3xl font-semibold uppercase tracking-[0.06em]">From the portfolio</h2>
-          <p className="mt-4 max-w-3xl">Foundation photos already on this site. Captions describe what is in the picture.</p>
+          <p className="mt-4 max-w-3xl">Foundation photos from Crown Construction jobs.</p>
           <div className="portfolio-grid mt-6">
             {photos.map((photo) => (
               <figure key={photo.src} className="portfolio-grid-card">
@@ -198,7 +194,7 @@ export default function IcfFoundations() {
         </section>
 
         <section className="mt-12" aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="text-3xl font-semibold uppercase tracking-[0.06em]">FAQ</h2>
+          <h2 id="faq-heading" className="text-3xl font-semibold uppercase tracking-[0.06em]">Questions</h2>
           <div className="mt-6 grid gap-4">
             {faqs.map((item) => (
               <article key={item.question} className="rounded-[1.1rem] border border-white/[0.06] bg-[#18181b] px-5 py-5">
@@ -211,7 +207,7 @@ export default function IcfFoundations() {
 
         <section className="mt-12">
           <Link href="/contact/#quote-form" className="inline-flex min-h-12 items-center rounded-full bg-wood px-6 py-3 font-semibold text-[#120f0d]">
-            Request a quote
+            Get a Quote
           </Link>
         </section>
       </main>

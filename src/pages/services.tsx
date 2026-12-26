@@ -100,19 +100,19 @@ export default function Services(){
     <>
       <Seo
         title={`Services | ${SITE_LEGAL_NAME}`}
-        description="Foundations and footings, slabs and flatwork, waterproofing and drainage, site prep and cleanup, retaining and grade work, concrete demolition, and septic tank installation from Crown Construction of Montana."
+        description="Foundations, slabs, waterproofing, site prep, retaining work, demolition, and septic installs from Crown Construction of Montana."
         path="/services/"
       />
       <Header />
       <section
         ref={sectionRef}
         className={`services-forest-wrap reveal-section ${sectionVisible ? 'is-visible' : ''}`}
-        aria-label="Service showcase section"
+        aria-label="Services"
       >
       <main className="showcase-wrap">
-        <section className="showcase-desktop" aria-label="Service showcase">
+        <section className="showcase-desktop" aria-label="Services">
           <div className="showcase-left reveal">
-            <h1 className="showcase-heading reveal">Construction Services</h1>
+            <h1 className="showcase-heading reveal">Construction services</h1>
             {services.map((service, index) => (
               <button
                 key={service.title}
@@ -139,14 +139,14 @@ export default function Services(){
               <p>{activeService.description}</p>
               <div className="hero-actions mt-6">
                 <a href={SITE_PHONE_TEL} className="inline-block rounded-full bg-wood px-5 py-3 font-semibold text-[#120f0d]">Call {SITE_PHONE_DISPLAY}</a>
-                <Link href="/contact/#quote-form" className="inline-block rounded-full border border-white/30 px-5 py-3 font-semibold text-white">Request a quote</Link>
+                <Link href="/contact/#quote-form" className="inline-block rounded-full border border-white/30 px-5 py-3 font-semibold text-white">Get a Quote</Link>
               </div>
             </div>
           </div>
         </section>
 
         <section className="showcase-mobile reveal" aria-label="Services mobile cards">
-          <h2 className="reveal">Construction Services</h2>
+          <h2 className="reveal">Construction services</h2>
           <div className="mobile-stack">
             {services.map((service) => (
               <article className="mobile-card reveal" key={service.title}>

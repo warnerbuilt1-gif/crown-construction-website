@@ -3,12 +3,15 @@ import { useRouter } from 'next/router'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
-import { SITE_ADDRESS, SITE_EMAIL, SITE_LEGAL_NAME, SITE_MAP_LINK, SITE_OWNER, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, SITE_SERVICE_AREA } from '../config/site'
+import { SITE_ADDRESS, SITE_EMAIL, SITE_LEGAL_NAME, SITE_MAP_LINK, SITE_OWNER, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../config/site'
 
 const PROJECT_TYPES = [
   'ICF Basement',
   'Frost/Stem Walls',
   'Retaining Wall',
+  'Slab / flatwork',
+  'Concrete demolition',
+  'Septic tank',
   'Commercial Foundation',
   'Public Project',
   'Other',
@@ -130,7 +133,7 @@ export default function Contact() {
   return (
     <>
       <Seo
-        title={`Get a Consultation | ${SITE_LEGAL_NAME}`}
+        title={`Get a Quote | ${SITE_LEGAL_NAME}`}
         description={`Call ${SITE_OWNER} at ${SITE_PHONE_DISPLAY} for a foundation or commercial estimate in Anaconda.`}
         path="/contact/"
       />
@@ -139,21 +142,24 @@ export default function Contact() {
       <section className="contact-forest-wrap">
         <div className="contact-shell">
           <div className="contact-info reveal">
-            <h1 className="contact-heading">Get a consultation</h1>
+            <h1 className="contact-heading">Get a Quote</h1>
             <p className="contact-subhead">Call {SITE_OWNER} first, or leave your name and what you need built. Neal calls you back. Estimates are free.</p>
             <div className="contact-reach">
               <a href={SITE_PHONE_TEL} className="contact-call">Call {SITE_PHONE_DISPLAY}</a>
               <a href={`mailto:${SITE_EMAIL}`} className="contact-mail">{SITE_EMAIL}</a>
             </div>
             <p className="contact-detail">{SITE_ADDRESS}</p>
-            <p className="contact-detail">Serving {SITE_SERVICE_AREA}.</p>
+            <p className="contact-detail">Serving Southwest Montana</p>
             <p className="contact-detail"><a href={SITE_MAP_LINK} target="_blank" rel="noreferrer">Open 2121 Garfield St in Maps</a></p>
           </div>
           <div id="quote-form">
+          <p className="contact-plans-note">
+            Have blueprints or site plans? Email them to <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> or text photos to <a href={SITE_PHONE_TEL}>{SITE_PHONE_DISPLAY}</a> with your town and target pour date.
+          </p>
           {status === 'success' ? (
             <div className="form-success" role="status">
               <h2>Quote request ready</h2>
-              <p>Your email app should be open with the job filled in. If it did not open, use the link below.</p>
+              <p>Your email app opens with the job filled in. If it did not open, use the link below.</p>
               {mailto ? <a href={mailto}>Open the email</a> : null}
               <button type="button" className="contact-submit" onClick={() => setStatus('idle')}>Write another request</button>
             </div>
@@ -206,7 +212,7 @@ export default function Contact() {
                 <textarea name="message" rows={4} value={fields.message} placeholder="Foundation, slab, commercial pad, or the lot you have." onChange={(event) => update('message', event.target.value)} />
               </label>
               <button type="submit" className="contact-submit" disabled={status === 'submitting'}>
-                {status === 'submitting' ? 'Opening email…' : 'Get a consultation'}
+                {status === 'submitting' ? 'Opening email...' : 'Get a Quote'}
               </button>
               <p className="contact-note">Neal calls you back. No account. Estimates are free.</p>
             </form>
