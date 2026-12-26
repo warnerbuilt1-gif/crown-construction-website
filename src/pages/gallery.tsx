@@ -12,6 +12,7 @@ const supportAlt: Record<string, string> = {
   '/portfolio/footing-curve.webp': 'Curved footing and grade work in progress',
   '/portfolio/residential-exterior.webp': 'Residential exterior with siding and work area',
   '/portfolio/slab-finish.webp': 'Finished slab reflecting the sky',
+  '/portfolio/lookout-pass-before.webp': 'Brick building and tower at Lookout Pass in snow',
 }
 
 const photoWidth: Record<string, number> = {
@@ -34,6 +35,8 @@ const photoWidth: Record<string, number> = {
   '/portfolio/septic-trench.webp': 840,
   '/portfolio/septic-tank-lower.webp': 840,
   '/portfolio/septic-tank-set.webp': 1050,
+  '/portfolio/lookout-pass-after.webp': 1200,
+  '/portfolio/lookout-pass-before.webp': 1200,
 }
 
 function mobileSrc(src: string) {

@@ -88,6 +88,9 @@ export const PORTFOLIO_STORIES: readonly PortfolioStory[] = [
     town: 'Lookout Pass',
     summary:
       'Parking area at Lookout Pass for the Lolo National Forest.',
+    image: '/portfolio/lookout-pass-after.webp',
+    alt: 'Concrete pad, container, and tower at Lookout Pass',
+    supporting: ['/portfolio/lookout-pass-before.webp'],
   },
 ] as const
 
